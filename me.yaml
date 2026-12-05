@@ -1,0 +1,10 @@
+# This is a comment
+name: Sam
+role: DevOps learner
+day: 13
+skills:
+  - linux
+  - git
+laptop:
+  os: ubuntu
+  ram_gb: 16
