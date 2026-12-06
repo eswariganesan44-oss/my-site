@@ -1,11 +1,18 @@
 # My DevOps Site
 
-A simple website I am building while I **learn DevOps**.
+A simple website I built while I **learn DevOps**.
+It runs in a Docker container. A CI/CD pipeline tests it and publishes it.
 
-## What I learned
+## Pipeline
 
-- Linux commands in the terminal
-- Git: add, commit, branch and merge
-- GitHub: push and pull requests
+git push -> test -> publish
 
-[My GitHub profile](https://github.com/eswariganesan44-oss)
+- **test**: build the image, run it, check the page answers
+- **publish**: push the image to ghcr.io (only main, only if test passed)
+
+## Run it
+
+    docker build -t my-site .
+    docker run -d -p 8080:80 my-site
+
+Then open http://localhost:8080
