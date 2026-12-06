@@ -1,0 +1,26 @@
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check the home page exists
+        run: test -f index.html
+
+      - name: Build the image
+        run: docker build -t my-site:ci .
+
+      - name: Start the container
+        run: docker run -d --name site -p 8080:80 my-site:ci
+
+      - name: Test that the website answers
+        run: |
+          sleep 3
+          curl --fail http://localhost:8080 | grep -i "<h1"
