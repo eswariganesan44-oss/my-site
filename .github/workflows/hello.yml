@@ -1,0 +1,22 @@
+name: Hello CI
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # adds a "Run workflow" button
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Say hello
+        run: echo "Hello from GitHub Actions! Commit ${{ github.sha }}"
+
+      - name: Look around the runner
+        run: |
+          ls -la
+          uname -a
+          docker --version
